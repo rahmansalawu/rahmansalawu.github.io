@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive Solutions Lab | Abdulrahaman Salawu</title>
+    <meta
+      name="description"
+      content="Interactive GTM Engineering, SQL + AI Business Intelligence, and AI Search (AEO/GEO) simulations by Abdulrahaman Salawu using safe synthetic datasets."
+    />
+    <link rel="stylesheet" href="./solutions-lab.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./home3.html">
+          <span class="monogram">AS</span>
+          <span>Abdulrahaman Salawu</span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="./index.html">Home (v1)</a>
+          <a href="./home2.html">Home2 (v2)</a>
+          <a href="./home3.html">Home3 (v3)</a>
+          <a href="https://www.dentalsmarketing.com/" target="_blank" rel="noreferrer">dentalsmarketing.com</a>
+          <a class="pill pill-primary" href="./Abdulrahaman_Salawu_Resume.pdf">Resume (PDF)</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <span class="eyebrow"><span class="dot"></span>Interactive Architecture Sandbox &middot; Synthetic Demo Data</span>
+        <h1>Solutions Lab: see how the systems actually work.</h1>
+        <p>
+          Rather than only describing GTM engineering, SQL + AI analytics, and AI search (AEO/GEO)
+          on a resume, these three browser-based simulations demonstrate the exact data flows,
+          failure handling, SQL queries, structured schemas, and revenue math I build—using 100%
+          synthetic data (no private clinic or client records).
+        </p>
+        <div class="lab-tabs" role="tablist" aria-label="Simulation labs">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="gtm">
+            01 &middot; GTM Webhook &amp; Agent Routing
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sqlbi">
+            02 &middot; Open Dental SQL &rarr; AI BI
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="aeo">
+            03 &middot; AI Search (AEO/GEO) &amp; Attribution
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="lab-main">
+      <!-- LAB 1: GTM WEBHOOK, ENRICHMENT, FAILURE HANDLING & ROUTING -->
+      <section class="lab-panel active" id="panel-gtm" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>01 &middot; GTM Webhook, Enrichment &amp; Twilio/CRM Routing Pipeline</h2>
+            <p>
+              Simulates an inbound lead webhook entering a custom GTM routing microservice:
+              idempotency check, deterministic scoring, structured MCP tool schema, instant Twilio
+              SMS / CRM dispatch, and 429 rate-limit backoff handling.
+            </p>
+          </div>
+          <span class="status-badge status-info">Webhooks &middot; MCP Schema &middot; Idempotency</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="box">
+            <h3>1. Pick a Scenario or Customize Payload</h3>
+            <div class="preset-row" id="gtmPresets">
+              <button class="chip active" type="button" data-preset="implant">High-Intent Dental Implant</button>
+              <button class="chip" type="button" data-preset="dso">Multi-Location DSO Buyer</button>
+              <button class="chip" type="button" data-preset="saas">B2B SaaS RevOps Lead</button>
+              <button class="chip" type="button" data-preset="low">Low-Intent / Spam</button>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="gtmName">Contact Name</label>
+                <input id="gtmName" value="Maria Gonzalez" />
+              </div>
+              <div class="field">
+                <label for="gtmOrg">Account / Clinic</label>
+                <input id="gtmOrg" value="West Houston Family Patient" />
+              </div>
+              <div class="field">
+                <label for="gtmSource">Acquisition Source</label>
+                <select id="gtmSource">
+                  <option value="Google Ads (High Intent)">Google Ads (High Intent)</option>
+                  <option value="AI Search / AEO Citation">AI Search / AEO Citation</option>
+                  <option value="Organic Local SEO">Organic Local SEO</option>
+                  <option value="Paid Social">Paid Social</option>
+                  <option value="Unverified Form">Unverified Form</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gtmUrgency">Urgency Signal</label>
+                <select id="gtmUrgency">
+                  <option value="immediate">Immediate (Broken tooth / Ready to buy)</option>
+                  <option value="this_week">This Week (Evaluating options)</option>
+                  <option value="research">Early Research / Price Shopping</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gtmValue">Estimated Deal / Case Value ($)</label>
+                <input id="gtmValue" type="number" value="4800" min="0" step="100" />
+              </div>
+              <div class="field">
+                <label for="gtmMode">Failure / Edge-Case Mode</label>
+                <select id="gtmMode">
+                  <option value="ok">Normal Delivery (200 OK)</option>
+                  <option value="rate_limit">Simulate CRM 429 Rate Limit (Retry Backoff)</option>
+                  <option value="duplicate">Simulate Duplicate Webhook (Idempotency Drop)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="run-row">
+              <button class="pill pill-primary" id="runGtmBtn" type="button">Run GTM Pipeline &rarr;</button>
+              <span id="gtmRunMeta" style="font-size: 0.82rem; color: var(--ink-50);">Deterministic rules + schema validation</span>
+            </div>
+          </div>
+
+          <div class="stack-out">
+            <div class="kpi-strip">
+              <div class="kpi-card">
+                <span>Lead Score</span>
+                <strong id="gtmScoreOut">92 / 100</strong>
+              </div>
+              <div class="kpi-card">
+                <span>Routing Tier</span>
+                <strong id="gtmTierOut">P0 &middot; Instant SMS</strong>
+              </div>
+              <div class="kpi-card">
+                <span>Pipeline Status</span>
+                <strong id="gtmStatusOut">200 OK</strong>
+              </div>
+            </div>
+
+            <div class="box-white">
+              <h3>Execution &amp; Reliability Trace</h3>
+              <ul class="trace-list" id="gtmTrace"></ul>
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span>Structured MCP / CRM Tool Payload (JSON)</span>
+                <span id="gtmSchemaState">VALIDATED</span>
+              </div>
+              <pre id="gtmJsonOut"></pre>
+            </div>
+
+            <div class="brief-box">
+              <h4>Generated Follow-Up Action (Twilio SMS / CRM Note)</h4>
+              <p id="gtmActionOut"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAB 2: OPEN DENTAL / CRM SQL -> GROUNDED AI BI SIMULATOR -->
+      <section class="lab-panel" id="panel-sqlbi" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>02 &middot; Open Dental / CRM SQL &rarr; Grounded Executive AI BI</h2>
+            <p>
+              Demonstrates how I turn local database tables into executive decisions without LLM
+              hallucinations: deterministic SQL computes exact aggregates first, and the LLM only
+              synthesizes the verified result rows inside strict privacy boundaries.
+            </p>
+          </div>
+          <span class="status-badge status-ok">SQL First &middot; Zero Hallucinated Math</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="box">
+            <h3>1. Select an Executive Question</h3>
+            <div class="preset-row" id="sqlQuestions" style="flex-direction: column; align-items: stretch;">
+              <button class="chip active" type="button" data-q="leakage" style="text-align: left; border-radius: 14px; padding: 0.7rem 0.95rem;">
+                Q1: Where is booked revenue leaking between inquiry and check-in?
+              </button>
+              <button class="chip" type="button" data-q="cpa" style="text-align: left; border-radius: 14px; padding: 0.7rem 0.95rem;">
+                Q2: Which acquisition channel delivers the lowest CPA and highest ROAS?
+              </button>
+              <button class="chip" type="button" data-q="recall" style="text-align: left; border-radius: 14px; padding: 0.7rem 0.95rem;">
+                Q3: Which overdue recall cohorts hold the highest immediate revenue?
+              </button>
+              <button class="chip" type="button" data-q="aeo" style="text-align: left; border-radius: 14px; padding: 0.7rem 0.95rem;">
+                Q4: How do Organic SEO + AEO/GEO compare to Paid Media over 4 quarters?
+              </button>
+            </div>
+
+            <h3 style="margin-top: 1.25rem;">2. Compliance &amp; Deployment Boundary</h3>
+            <div class="field">
+              <label for="sqlBoundary">Data Governance Mode</label>
+              <select id="sqlBoundary">
+                <option value="smb">Local Clinic Pattern (De-Identified Aggregates &rarr; Gemini / DeepSeek)</option>
+                <option value="enterprise">Enterprise Healthcare Pattern (BigQuery + Vertex AI under HIPAA BAA)</option>
+              </select>
+            </div>
+            <p id="sqlBoundaryNote" style="font-size: 0.84rem; color: var(--ink-65); margin-top: 0.75rem;"></p>
+          </div>
+
+          <div class="stack-out">
+            <div class="code-card">
+              <div class="code-head">
+                <span>Deterministic SQL Query (PostgreSQL / Open Dental Schema)</span>
+                <span>READ-ONLY &middot; AGGREGATED</span>
+              </div>
+              <pre id="sqlQueryOut"></pre>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table" id="sqlTableOut"></table>
+            </div>
+
+            <div class="brief-box">
+              <h4>Grounded Executive AI Readout</h4>
+              <p id="sqlBriefSummary"></p>
+              <p id="sqlBriefAction" style="font-weight: 600; color: var(--navy-700);"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAB 3: AI SEARCH (AEO/GEO) & REVENUE ATTRIBUTION SIMULATOR -->
+      <section class="lab-panel" id="panel-aeo" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>03 &middot; AI Search (AEO/GEO) &amp; Revenue Attribution Modeler</h2>
+            <p>
+              Models how question-and-answer content architecture, JSON-LD structured data, and
+              acquisition optimization compound together—linking AI search citations and paid spend
+              directly to booked revenue.
+            </p>
+          </div>
+          <span class="status-badge status-warn">AEO/GEO &middot; JSON-LD &middot; Unit Economics</span>
+        </div>
+
+        <div class="lab-grid">
+          <div class="box">
+            <h3>1. Test a Commercial Buyer Query (AEO/GEO)</h3>
+            <div class="preset-row" id="aeoPresets">
+              <button class="chip active" type="button" data-aeo="dental">Dental Implants Houston</button>
+              <button class="chip" type="button" data-aeo="energy">Texas Electricity Plans</button>
+              <button class="chip" type="button" data-aeo="saas">Open Dental Intake Sync</button>
+            </div>
+
+            <div class="field full" style="margin-bottom: 1.15rem;">
+              <label for="aeoQuery">Target Buyer Prompt / Question</label>
+              <input id="aeoQuery" value="How much do dental implants cost in Houston and does insurance cover them?" />
+            </div>
+
+            <h3>2. Revenue &amp; Acquisition Unit-Economics Sliders</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="slSpend">Monthly Ad Spend: <strong id="valSpend">$5,000</strong></label>
+                <input id="slSpend" type="range" min="2000" max="25000" step="500" value="5000" />
+              </div>
+              <div class="field">
+                <label for="slCpa">Baseline CPA: <strong id="valCpa">$140</strong></label>
+                <input id="slCpa" type="range" min="60" max="350" step="10" value="140" />
+              </div>
+              <div class="field">
+                <label for="slClose">Lead-to-Booked Rate: <strong id="valClose">38%</strong></label>
+                <input id="slClose" type="range" min="15" max="70" step="1" value="38" />
+              </div>
+              <div class="field">
+                <label for="slLtv">Avg Booked Revenue: <strong id="valLtv">$1,200</strong></label>
+                <input id="slLtv" type="range" min="300" max="5000" step="100" value="1200" />
+              </div>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--ink-50); margin: 0;">
+              Optimized scenario applies benchmark improvements: -40% CPA via landing-page &amp;
+              targeting optimization + faster webhook follow-up (+8 pts lead-to-book conversion).
+            </p>
+          </div>
+
+          <div class="stack-out">
+            <div class="kpi-strip">
+              <div class="kpi-card">
+                <span>Baseline Monthly Rev</span>
+                <strong id="aeoBaseRev">$16,286</strong>
+              </div>
+              <div class="kpi-card">
+                <span>Optimized Monthly Rev</span>
+                <strong id="aeoOptRev">$32,857</strong>
+              </div>
+              <div class="kpi-card">
+                <span>Optimized ROAS</span>
+                <strong id="aeoRoas">6.6x</strong>
+              </div>
+            </div>
+
+            <div class="brief-box">
+              <h4>AEO / GEO Query Fan-Out &amp; Citation Strategy</h4>
+              <p id="aeoStrategyOut"></p>
+              <p id="aeoFanoutOut" style="font-size: 0.85rem; color: var(--ink-65);"></p>
+            </div>
+
+            <div class="code-card">
+              <div class="code-head">
+                <span>Generated JSON-LD FAQPage Schema (AEO Ready)</span>
+                <span>SCHEMA.ORG</span>
+              </div>
+              <pre id="aeoSchemaOut"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Abdulrahaman Salawu &middot; Interactive Solutions Lab (Synthetic Demo Data)</span>
+        <div class="footer-links">
+          <a href="./index.html">Home (v1)</a>
+          <a href="./home2.html">Home2 (v2)</a>
+          <a href="./home3.html">Home3 (v3)</a>
+          <a href="./Abdulrahaman_Salawu_Resume.pdf">Resume (PDF)</a>
+          <a href="https://www.linkedin.com/in/rahmansalawu" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/rahmansalawu" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Tab switching
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const panels = {
+        gtm: document.getElementById("panel-gtm"),
+        sqlbi: document.getElementById("panel-sqlbi"),
+        aeo: document.getElementById("panel-aeo"),
+      };
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          Object.values(panels).forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          panels[btn.dataset.tab].classList.add("active");
+        });
+      });
+
+      // LAB 1: GTM PIPELINE SIMULATOR
+      const GTM_PRESETS = {
+        implant: {
+          name: "Maria Gonzalez",
+          org: "West Houston Family Patient",
+          source: "Google Ads (High Intent)",
+          urgency: "immediate",
+          value: 4800,
+          mode: "ok",
+        },
+        dso: {
+          name: "Dr. Kevin Patel",
+          org: "Bayou Dental Group (6 Locations)",
+          source: "AI Search / AEO Citation",
+          urgency: "this_week",
+          value: 28000,
+          mode: "rate_limit",
+        },
+        saas: {
+          name: "Rachel Kim",
+          org: "MedFlow Cloud (Series B)",
+          source: "Organic Local SEO",
+          urgency: "this_week",
+          value: 18500,
+          mode: "ok",
+        },
+        low: {
+          name: "Alex Test",
+          org: "Unknown / Free Email",
+          source: "Unverified Form",
+          urgency: "research",
+          value: 150,
+          mode: "duplicate",
+        },
+      };
+
+      function runGtmSim() {
+        const name = document.getElementById("gtmName").value.trim() || "Inbound Lead";
+        const org = document.getElementById("gtmOrg").value.trim() || "Unknown Account";
+        const source = document.getElementById("gtmSource").value;
+        const urgency = document.getElementById("gtmUrgency").value;
+        const value = Math.max(0, Number(document.getElementById("gtmValue").value) || 0);
+        const mode = document.getElementById("gtmMode").value;
+
+        let score = 20;
+        if (source === "Google Ads (High Intent)") score += 28;
+        else if (source === "AI Search / AEO Citation") score += 30;
+        else if (source === "Organic Local SEO") score += 22;
+        else if (source === "Paid Social") score += 14;
+        else score += 4;
+
+        if (urgency === "immediate") score += 32;
+        else if (urgency === "this_week") score += 20;
+        else score += 6;
+
+        if (value >= 10000) score += 20;
+        else if (value >= 3000) score += 16;
+        else if (value >= 800) score += 10;
+        else score += 2;
+
+        score = Math.min(100, score);
+
+        const tier =
+          score >= 80
+            ? "P0 · Instant SMS + Owner Alert"
+            : score >= 55
+            ? "P1 · CRM Task + Same-Day Call"
+            : "P2 · Automated Nurture Queue";
+
+        const idempotencyKey = "evt_" + btoa(name + "|" + org + "|" + source).replace(/[^a-zA-Z0-9]/g, "").slice(0, 12);
+
+        const trace = [];
+        let statusLabel = "200 OK";
+        let actionMsg = "";
+
+        trace.push(["1. Webhook signature verified (HMAC-SHA256)", "12 ms"]);
+        if (mode === "duplicate") {
+          statusLabel = "200 · Deduped";
+          trace.push(["2. Idempotency cache hit (" + idempotencyKey + ")", "4 ms"]);
+          trace.push(["3. Downstream Twilio & CRM write skipped safely", "0 duplicates"]);
+          actionMsg =
+            "Duplicate webhook detected via idempotency key (" +
+            idempotencyKey +
+            "). Pipeline exited cleanly with 200 OK so the prospect is never double-texted and CRM records stay clean.";
+        } else {
+          trace.push(["2. Idempotency check passed (" + idempotencyKey + ")", "6 ms"]);
+          trace.push(["3. Deterministic score computed (" + score + "/100)", "3 ms"]);
+          if (mode === "rate_limit") {
+            statusLabel = "200 · Retried";
+            trace.push(["4. CRM API returned HTTP 429 (Rate Limit)", "Backoff 400ms"]);
+            trace.push(["5. Retry #1 succeeded with jitter -> Record upserted", "418 ms"]);
+          } else {
+            trace.push(["4. CRM / Open Dental intake record upserted", "84 ms"]);
+          }
+          if (score >= 80) {
+            trace.push(["5. Twilio SMS dispatched to prospect + front desk", "145 ms"]);
+            actionMsg =
+              `Twilio SMS sent immediately to ${name} (${org}): "Hi ${name.split(" ")[0]}, thanks for reaching out—we have priority availability and can confirm your details now. Reply 1 for a quick callback." Front-desk escalation logged with est. value $${value.toLocaleString()}.`;
+          } else if (score >= 55) {
+            trace.push(["5. HubSpot / CRM deal created + follow-up task queued", "92 ms"]);
+            actionMsg = `CRM task assigned for same-day discovery call with ${name} (${org}). Personalized email draft staged referencing ${source} intent and $${value.toLocaleString()} estimated opportunity.`;
+          } else {
+            trace.push(["5. Routed to low-cost email nurture (no human interrupt)", "38 ms"]);
+            actionMsg = `Lead scored ${score}/100. Routed automatically to educational email sequence to protect team focus and keep API/SMS costs near zero.`;
+          }
+        }
+
+        document.getElementById("gtmScoreOut").textContent = `${score} / 100`;
+        document.getElementById("gtmTierOut").textContent = tier.split(" · ")[0] + " · " + (score >= 80 ? "Instant SMS" : score >= 55 ? "Same-Day" : "Nurture");
+        document.getElementById("gtmStatusOut").textContent = statusLabel;
+        document.getElementById("gtmActionOut").textContent = actionMsg;
+
+        const traceEl = document.getElementById("gtmTrace");
+        traceEl.innerHTML = trace
+          .map(([label, meta]) => `<li><span>${label}</span><strong>${meta}</strong></li>`)
+          .join("");
+
+        const payload = {
+          tool: "gtm.route_inbound_lead",
+          schema_version: "2026-01",
+          idempotency_key: idempotencyKey,
+          contact: { name, account: org, source, urgency },
+          scoring: { score, tier, estimated_value_usd: value },
+          reliability: {
+            mode,
+            retry_policy: "exponential_backoff_with_jitter",
+            max_retries: 3,
+          },
+          actions:
+            mode === "duplicate"
+              ? ["noop_duplicate_suppressed"]
+              : score >= 80
+              ? ["upsert_crm_lead", "send_twilio_sms", "notify_desk_urgent"]
+              : score >= 55
+              ? ["upsert_crm_lead", "create_discovery_task"]
+              : ["upsert_crm_lead", "enroll_lifecycle_email"],
+        };
+        document.getElementById("gtmJsonOut").textContent = JSON.stringify(payload, null, 2);
+      }
+
+      document.querySelectorAll("#gtmPresets .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#gtmPresets .chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const p = GTM_PRESETS[btn.dataset.preset];
+          document.getElementById("gtmName").value = p.name;
+          document.getElementById("gtmOrg").value = p.org;
+          document.getElementById("gtmSource").value = p.source;
+          document.getElementById("gtmUrgency").value = p.urgency;
+          document.getElementById("gtmValue").value = p.value;
+          document.getElementById("gtmMode").value = p.mode;
+          runGtmSim();
+        });
+      });
+      document.getElementById("runGtmBtn").addEventListener("click", runGtmSim);
+      ["gtmSource", "gtmUrgency", "gtmMode"].forEach((id) =>
+        document.getElementById(id).addEventListener("change", runGtmSim)
+      );
+      runGtmSim();
+
+      // LAB 2: SQL -> GROUNDED AI BI SIMULATOR
+      const SQL_SCENARIOS = {
+        leakage: {
+          sql: `WITH funnel AS (
+  SELECT stage, COUNT(*) AS volume,
+         SUM(est_case_value) AS pipeline_usd
+  FROM crm_lead_events
+  WHERE created_at >= CURRENT_DATE - INTERVAL '90 days'
+  GROUP BY stage
+)
+SELECT stage, volume,
+       ROUND(100.0 * volume / MAX(volume) OVER (), 1) AS pct_of_top,
+       pipeline_usd
+FROM funnel
+ORDER BY volume DESC;`,
+          headers: ["Funnel Stage", "90d Volume", "% of Leads", "Est. Pipeline"],
+          rows: [
+            ["1. Inbound Inquiry (Web/Call)", "412", "100.0%", "$494,400"],
+            ["2. Contacted Within 15 Min", "248", "60.2%", "$297,600"],
+            ["3. Appointment Scheduled", "164", "39.8%", "$196,800"],
+            ["4. Checked In & Completed", "139", "33.7%", "$166,800"],
+          ],
+          summary:
+            "Grounded readout from 412 synthetic 90-day inquiries: 39.8% of leads (164 patients) were never reached within 15 minutes—representing the single largest revenue leak ($196,800 in unworked pipeline), far bigger than no-show drop-off after scheduling.",
+          action:
+            "Recommended action: Trigger instant webhook -> Twilio SMS follow-up on missed calls & web forms, plus pre-visit HIPAA web check-in synced to Open Dental to lift contacted-to-booked conversion.",
+        },
+        cpa: {
+          sql: `SELECT channel,
+       SUM(spend_usd) AS spend,
+       COUNT(booked_patient_id) AS booked,
+       ROUND(SUM(spend_usd) / NULLIF(COUNT(booked_patient_id), 0), 2) AS cpa_usd,
+       ROUND(SUM(collected_rev_usd) / NULLIF(SUM(spend_usd), 0), 2) AS roas
+FROM marketing_attribution_vw
+WHERE period_quarter = 'Q3'
+GROUP BY channel
+ORDER BY roas DESC;`,
+          headers: ["Channel", "Quarterly Spend", "Booked", "CPA ($)", "ROAS"],
+          rows: [
+            ["Organic SEO + AEO/GEO", "$1,500 (content)", "68", "$22.06", "54.4x"],
+            ["Google Ads (High-Intent)", "$10,500", "94", "$111.70", "10.7x"],
+            ["Meta Ads (Retargeting)", "$4,500", "31", "$145.16", "6.2x"],
+            ["Broad Display / Unfiltered", "$3,200", "9", "$355.56", "2.1x"],
+          ],
+          summary:
+            "Grounded readout: Organic SEO + AEO/GEO yields the lowest acquisition cost ($22.06 CPA), while High-Intent Google Ads drives the highest paid volume (94 booked at $111.70 CPA / 10.7x ROAS). Broad Display is burning $3,200/qtr at $355.56 CPA.",
+          action:
+            "Recommended action: Reallocate $3,200/qtr from Broad Display into high-intent search + AEO Q&A landing pages to reduce blended CPA by ~35–40% without increasing total spend.",
+        },
+        recall: {
+          sql: `SELECT recall_bucket,
+       COUNT(DISTINCT patient_id) AS patients_due,
+       SUM(avg_hygiene_plus_tx_usd) AS recoverable_rev
+FROM opendental_recall_agg_vw
+WHERE last_visit_months_ago BETWEEN 6 AND 18
+  AND next_appt_date IS NULL
+GROUP BY recall_bucket
+ORDER BY recoverable_rev DESC;`,
+          headers: ["Overdue Recall Cohort", "Unscheduled Patients", "Recoverable Revenue"],
+          rows: [
+            ["Unscheduled Treatment Plan (6–12m)", "47", "$79,900"],
+            ["Hygiene Overdue (6–12m)", "184", "$44,160"],
+            ["Lapsed Hygiene (12–18m)", "96", "$23,040"],
+          ],
+          summary:
+            "Grounded readout from aggregated Open Dental recall cohorts (zero PHI exported): 47 patients with unscheduled treatment plans represent $79,900 in recoverable revenue—nearly double the 184-patient routine hygiene cohort.",
+          action:
+            "Recommended action: Launch segmented lifecycle email + front-desk recall outreach starting with the 47 high-value unscheduled treatment cohort, targeting a 20–25% quarterly reactivation lift.",
+        },
+        aeo: {
+          sql: `SELECT quarter,
+       organic_aeo_leads,
+       paid_leads,
+       ROUND(100.0 * organic_aeo_leads / (organic_aeo_leads + paid_leads), 1) AS organic_share_pct
+FROM quarterly_demand_summary
+ORDER BY quarter ASC;`,
+          headers: ["Quarter", "Organic + AEO Leads", "Paid Media Leads", "Organic Share"],
+          rows: [
+            ["Q1 (Baseline)", "38", "104", "26.8%"],
+            ["Q2 (Schema + Speed)", "64", "112", "36.4%"],
+            ["Q3 (AEO Q&A Hub)", "102", "118", "46.4%"],
+            ["Q4 (Compounding)", "148", "125", "54.2%"],
+          ],
+          summary:
+            "Grounded readout: Over four quarters of technical SEO, schema markup, and AEO question-and-answer publishing, organic + AI-search leads grew 289% (38 -> 148/qtr), shifting organic share from 26.8% to 54.2% and lowering paid-media dependency.",
+          action:
+            "Recommended action: Expand Q&A structured schema to top 15 high-margin commercial procedures and track citation share across Gemini, ChatGPT, and Perplexity monthly.",
+        },
+      };
+
+      let activeSqlKey = "leakage";
+      function renderSqlBi() {
+        const s = SQL_SCENARIOS[activeSqlKey];
+        const boundary = document.getElementById("sqlBoundary").value;
+        document.getElementById("sqlQueryOut").textContent = s.sql;
+
+        const thead = `<thead><tr>${s.headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead>`;
+        const tbody = `<tbody>${s.rows
+          .map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+          .join("")}</tbody>`;
+        document.getElementById("sqlTableOut").innerHTML = thead + tbody;
+
+        document.getElementById("sqlBriefSummary").textContent = s.summary;
+        document.getElementById("sqlBriefAction").textContent = s.action;
+
+        document.getElementById("sqlBoundaryNote").textContent =
+          boundary === "enterprise"
+            ? "Enterprise HIPAA mode: Raw patient records stay inside a BAA-covered BigQuery warehouse; Vertex AI (Gemini) runs with zero data retention and strict IAM logging—only authorized aggregates reach executive dashboards."
+            : "Local clinic pattern: SQL runs locally against Open Dental views to produce de-identified operational aggregates before LLM synthesis—keeping patient PHI out of external prompts.";
+      }
+
+      document.querySelectorAll("#sqlQuestions .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#sqlQuestions .chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeSqlKey = btn.dataset.q;
+          renderSqlBi();
+        });
+      });
+      document.getElementById("sqlBoundary").addEventListener("change", renderSqlBi);
+      renderSqlBi();
+
+      // LAB 3: AEO/GEO & REVENUE ATTRIBUTION
+      const AEO_PRESETS = {
+        dental: {
+          q: "How much do dental implants cost in Houston and does insurance cover them?",
+          answer:
+            "Single dental implants in Houston typically range from $3,000 to $5,500 including the abutment and crown, depending on bone grafting needs. Many PPO dental plans contribute toward the crown or surgical phase up to annual maximums; practices verify benefits before treatment.",
+          fanout:
+            "LLM query fan-out sub-queries checked: [1] single tooth implant price range Houston TX, [2] PPO insurance coverage for dental implants, [3] financing / consultation verification workflow, [4] local clinic reviews & authority citations.",
+          strategy:
+            "Lead with a direct 45-word answer block at the top of the page, include a transparent cost-component table, attach valid FAQPage + Dentist JSON-LD schema, and reinforce entity trust via Google Business Profile reviews and local citations.",
+        },
+        energy: {
+          q: "What is the difference between fixed-rate and variable-rate electricity plans in Texas?",
+          answer:
+            "Fixed-rate Texas electricity plans lock in a single energy charge per kWh for 12 to 36 months to protect against summer price spikes, while variable-rate plans fluctuate monthly with wholesale ERCOT demand and carry no early termination fee.",
+          fanout:
+            "LLM query fan-out sub-queries checked: [1] ERCOT seasonal rate volatility, [2] EFL (Electricity Facts Label) hidden delivery fees, [3] cancellation fee comparisons, [4] consumer review sentiment on billing transparency.",
+          strategy:
+            "Publish concise EFL comparison tables with clear kWh tiers (500 / 1000 / 2000 kWh), pair with FAQPage schema, and corroborate brand accuracy across third-party utility comparison and consumer review ecosystems.",
+        },
+        saas: {
+          q: "How do dental practices sync web patient intake forms directly with Open Dental?",
+          answer:
+            "Practices can sync web intake forms into Open Dental either via official Open Dental API endpoints or local server middleware that validates patient identifiers, writes structured intake fields securely inside HIPAA boundaries, and triggers front-desk alerts.",
+          fanout:
+            "LLM query fan-out sub-queries checked: [1] Open Dental API documentation & webhooks, [2] HIPAA BAA & encryption requirements, [3] build-vs-buy cost vs third-party SaaS (Weave/NexHealth), [4] front-desk check-in time savings.",
+          strategy:
+            "Structure technical documentation with architecture diagrams, explicit security/HIPAA boundary answers, transparent build-vs-buy ROI math, and clean JSON-LD FAQPage + SoftwareApplication markup.",
+        },
+      };
+
+      let activeAeo = "dental";
+      function renderAeo() {
+        const spend = Number(document.getElementById("slSpend").value);
+        const cpa = Number(document.getElementById("slCpa").value);
+        const closeRate = Number(document.getElementById("slClose").value) / 100;
+        const ltv = Number(document.getElementById("slLtv").value);
+
+        document.getElementById("valSpend").textContent = `$${spend.toLocaleString()}`;
+        document.getElementById("valCpa").textContent = `$${cpa}`;
+        document.getElementById("valClose").textContent = `${Math.round(closeRate * 100)}%`;
+        document.getElementById("valLtv").textContent = `$${ltv.toLocaleString()}`;
+
+        const baseLeads = spend / cpa;
+        const baseRev = baseLeads * closeRate * ltv;
+
+        const optCpa = cpa * 0.6; // -40% CPA benchmark
+        const optClose = Math.min(0.85, closeRate + 0.08); // faster webhook/SMS follow-up lift
+        const optLeads = spend / optCpa;
+        const optRev = optLeads * optClose * ltv;
+        const optRoas = optRev / spend;
+
+        document.getElementById("aeoBaseRev").textContent = `$${Math.round(baseRev).toLocaleString()}`;
+        document.getElementById("aeoOptRev").textContent = `$${Math.round(optRev).toLocaleString()}`;
+        document.getElementById("aeoRoas").textContent = `${optRoas.toFixed(1)}x`;
+
+        const p = AEO_PRESETS[activeAeo];
+        const query = document.getElementById("aeoQuery").value.trim() || p.q;
+        document.getElementById("aeoStrategyOut").textContent = p.strategy;
+        document.getElementById("aeoFanoutOut").textContent = p.fanout;
+
+        const schemaObj = {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: query,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: p.answer,
+              },
+            },
+          ],
+        };
+        document.getElementById("aeoSchemaOut").textContent = JSON.stringify(schemaObj, null, 2);
+      }
+
+      document.querySelectorAll("#aeoPresets .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#aeoPresets .chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeAeo = btn.dataset.aeo;
+          document.getElementById("aeoQuery").value = AEO_PRESETS[activeAeo].q;
+          renderAeo();
+        });
+      });
+      ["slSpend", "slCpa", "slClose", "slLtv", "aeoQuery"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", renderAeo)
+      );
+      renderAeo();
+    </script>
+  </body>
+</html>
