@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lead Scoring Prototype | Abdulrahaman Salawu</title>
+    <meta
+      name="description"
+      content="A practical prototype for scoring healthcare and local-service leads by value, urgency, source, and buying intent."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="brand" href="../index.html">Abdulrahaman Salawu</a>
+        <div class="nav-links">
+          <a href="../index.html#demos">Prototypes</a>
+          <a href="../index.html#writing">Writing</a>
+          <a class="nav-cta" href="mailto:rahman.salawu@gmail.com">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="article-hero">
+        <div class="container">
+          <p class="kicker">Lead priority prototype</p>
+          <h1>Lead scoring dashboard</h1>
+          <p>
+            A simple model for ranking leads by intent, urgency, channel quality, and estimated value.
+          </p>
+        </div>
+      </section>
+
+      <section class="section paper">
+        <div class="container demo-panel">
+          <form class="control-panel" id="lead-score-form">
+            <h2>Score a lead</h2>
+            <label>
+              Buying intent
+              <input name="intent" type="range" min="5" max="40" value="30" />
+            </label>
+            <label>
+              Urgency
+              <input name="urgency" type="range" min="5" max="30" value="22" />
+            </label>
+            <label>
+              Lead source
+              <select name="source">
+                <option>Google Search</option>
+                <option>Referral</option>
+                <option>Facebook Ad</option>
+                <option>Organic Social</option>
+              </select>
+            </label>
+            <label>
+              Estimated opportunity value
+              <input name="budget" type="number" value="3800" min="100" step="100" />
+            </label>
+            <button class="button primary" type="submit">Calculate score</button>
+          </form>
+
+          <div class="result-panel">
+            <h2>Prioritization output</h2>
+            <div class="metric-grid">
+              <div class="metric">
+                <strong id="score-value">—</strong>
+                <span>lead score</span>
+              </div>
+              <div class="metric">
+                <strong id="next-action">—</strong>
+                <span>next action</span>
+              </div>
+              <div class="metric">
+                <strong id="source-quality">—</strong>
+                <span>source quality</span>
+              </div>
+            </div>
+            <div class="output-box" id="lead-score-output">
+              Submit the form to calculate lead priority and recommended follow-up.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../script.js"></script>
+  </body>
+</html>

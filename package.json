@@ -1,0 +1,10 @@
+{
+  "name": "abdulrahaman-ai-revenue-growth-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal brand blog and AI go-to-market positioning site for Abdulrahaman Salawu.",
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "check": "python scripts/check-links.py"
+  }
+}

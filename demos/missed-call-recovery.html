@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Missed-Call Recovery Prototype | Abdulrahaman Salawu</title>
+    <meta
+      name="description"
+      content="A practical prototype for recovering missed-call revenue in dental and local healthcare businesses."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="brand" href="../index.html">Abdulrahaman Salawu</a>
+        <div class="nav-links">
+          <a href="../index.html#demos">Prototypes</a>
+          <a href="../index.html#writing">Writing</a>
+          <a class="nav-cta" href="mailto:rahman.salawu@gmail.com">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="article-hero">
+        <div class="container">
+          <p class="kicker">Revenue recovery prototype</p>
+          <h1>Missed-call recovery for dental clinics</h1>
+          <p>
+            A simple system for turning unanswered calls into fast follow-up, lead priority, and a
+            clear next action for the front desk.
+          </p>
+        </div>
+      </section>
+
+      <section class="section paper">
+        <div class="container demo-panel">
+          <form class="control-panel" id="missed-call-form">
+            <h2>Simulate a missed call</h2>
+            <label>
+              Patient name
+              <input name="name" value="Aisha" />
+            </label>
+            <label>
+              Requested service
+              <select name="service">
+                <option>Dental implant consultation</option>
+                <option>Emergency tooth pain</option>
+                <option>Cosmetic whitening</option>
+                <option>Routine cleaning</option>
+              </select>
+            </label>
+            <label>
+              Estimated treatment value
+              <input name="value" type="number" value="4500" min="100" step="100" />
+            </label>
+            <label>
+              Urgency
+              <select name="urgency">
+                <option>Emergency</option>
+                <option>Same week</option>
+                <option>Researching options</option>
+              </select>
+            </label>
+            <button class="button primary" type="submit">Generate recovery plan</button>
+          </form>
+
+          <div class="result-panel">
+            <h2>System output</h2>
+            <div class="metric-grid">
+              <div class="metric">
+                <strong id="recovered-revenue">$0</strong>
+                <span>revenue at risk</span>
+              </div>
+              <div class="metric">
+                <strong id="response-speed">—</strong>
+                <span>target response</span>
+              </div>
+              <div class="metric">
+                <strong id="lead-priority">—</strong>
+                <span>lead priority</span>
+              </div>
+            </div>
+            <div class="output-box" id="missed-call-output">
+              Submit the form to generate a recovery message and routing logic.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../script.js"></script>
+  </body>
+</html>

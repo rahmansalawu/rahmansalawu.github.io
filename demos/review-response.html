@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review Response Prototype | Abdulrahaman Salawu</title>
+    <meta
+      name="description"
+      content="A practical prototype for review response and escalation workflows."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container">
+        <a class="brand" href="../index.html">Abdulrahaman Salawu</a>
+        <div class="nav-links">
+          <a href="../index.html#demos">Prototypes</a>
+          <a href="../index.html#writing">Writing</a>
+          <a class="nav-cta" href="mailto:rahman.salawu@gmail.com">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="article-hero">
+        <div class="container">
+          <p class="kicker">Reputation workflow prototype</p>
+          <h1>Review response assistant</h1>
+          <p>
+            A simple assistant for drafting fast, brand-safe responses while escalating sensitive
+            issues for human review.
+          </p>
+        </div>
+      </section>
+
+      <section class="section paper">
+        <div class="container demo-panel">
+          <form class="control-panel" id="review-form">
+            <h2>Draft a response</h2>
+            <label>
+              Star rating
+              <select name="rating">
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 star</option>
+              </select>
+            </label>
+            <label>
+              Review text
+              <textarea name="review">The staff was friendly and the appointment was quick.</textarea>
+            </label>
+            <button class="button primary" type="submit">Draft response</button>
+          </form>
+
+          <div class="result-panel">
+            <h2>Response output</h2>
+            <div class="metric-grid">
+              <div class="metric">
+                <strong id="sentiment">—</strong>
+                <span>sentiment</span>
+              </div>
+              <div class="metric">
+                <strong id="risk-level">—</strong>
+                <span>risk level</span>
+              </div>
+              <div class="metric">
+                <strong id="review-action">—</strong>
+                <span>action</span>
+              </div>
+            </div>
+            <div class="output-box" id="review-output">
+              Submit the form to generate a response and escalation recommendation.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="../script.js"></script>
+  </body>
+</html>
